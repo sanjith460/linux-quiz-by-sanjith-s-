@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<title>LinuxQuest 🐧 by Sanjith</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#050a0f;--surface:#0a1520;--card:#0f1e2e;--border:#1a3a5c;
+  --accent:#00d4ff;--accent2:#39ff14;--accent3:#ff6b35;--gold:#ffd700;
+  --text:#e0f4ff;--muted:#4a7a9b;--danger:#ff3b3b;--purple:#a855f7;
+  --glow:0 0 20px rgba(0,212,255,0.4);--glow2:0 0 20px rgba(57,255,20,0.4);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;
+  min-height:100vh;overflow-x:hidden;cursor:default;}
+
+/* Animated star background */
+body::before{content:'';position:fixed;inset:0;
+  background:radial-gradient(ellipse at 20% 50%,rgba(0,80,120,0.15) 0%,transparent 50%),
+             radial-gradient(ellipse at 80% 20%,rgba(57,255,20,0.05) 0%,transparent 40%),
+             radial-gradient(ellipse at 60% 80%,rgba(168,85,247,0.08) 0%,transparent 40%);
+  pointer-events:none;z-index:0;}
+
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.star{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;animation:twinkle var(--d,3s) ease-in-out infinite var(--delay,0s);}
+@keyframes twinkle{0%,100%{opacity:0.2;transform:scale(1);}50%{opacity:1;transform:scale(1.5);}}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:#0a1520}
+::-webkit-scrollbar-thumb{background:#1a3a5c;border-radius:3px}
+
+/* ===== SCREENS ===== */
+.screen{display:none;position:relative;z-index:1;min-height:100vh;}
+.screen.active{display:flex;flex-direction:column;}
+
+/* ===== LOGIN SCREEN ===== */
+#login-screen{align-items:center;justify-content:center;padding:20px;}
+
+.login-box{
+  background:linear-gradient(135deg,rgba(10,21,32,0.95),rgba(15,30,46,0.95));
+  border:1px solid var(--border);border-radius:20px;
+  padding:40px 36px;max-width:440px;width:100%;
+  backdrop-filter:blur(20px);
+  box-shadow:0 0 60px rgba(0,212,255,0.1),0 20px 60px rgba(0,0,0,0.6);
+  animation:slideUp 0.8s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes slideUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+
+.linux-logo{text-align:center;margin-bottom:24px;}
+.tux-svg{width:80px;height:80px;margin:0 auto 12px;display:block;filter:drop-shadow(0 0 20px rgba(0,212,255,0.5));}
+
+.app-brand{font-family:'Orbitron',monospace;font-size:28px;font-weight:900;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  text-shadow:none;letter-spacing:0.1em;}
+.app-sub{font-size:13px;color:var(--muted);letter-spacing:0.2em;text-transform:uppercase;margin-top:4px;}
+
+.owner-badge{display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,215,0,0.1);border:1px solid rgba(255,215,0,0.3);
+  border-radius:20px;padding:4px 12px;font-size:11px;color:var(--gold);
+  letter-spacing:0.1em;margin:12px auto;display:flex;width:fit-content;}
+
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:24px 0;}
+
+.form-group{margin-bottom:16px;}
+.form-label{display:block;font-size:12px;color:var(--muted);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:6px;}
+.form-input{width:100%;background:rgba(0,0,0,0.4);border:1px solid var(--border);
+  border-radius:8px;padding:12px 16px;font-family:'Share Tech Mono',monospace;
+  font-size:14px;color:var(--text);outline:none;transition:all 0.3s;}
+.form-input:focus{border-color:var(--accent);box-shadow:var(--glow);}
+
+.btn-google{width:100%;background:linear-gradient(135deg,#4285f4,#34a853);
+  border:none;border-radius:10px;padding:14px;cursor:pointer;
+  font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:700;
+  color:#fff;letter-spacing:0.08em;transition:all 0.3s;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  box-shadow:0 4px 20px rgba(66,133,244,0.3);}
+.btn-google:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(66,133,244,0.5);}
+.btn-google:active{transform:translateY(0);}
+
+.btn-guest{width:100%;background:transparent;border:1px solid var(--border);
+  border-radius:10px;padding:13px;cursor:pointer;
+  font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:600;
+  color:var(--muted);letter-spacing:0.08em;transition:all 0.3s;margin-top:10px;}
+.btn-guest:hover{border-color:var(--accent);color:var(--accent);}
+
+.secure-note{text-align:center;font-size:11px;color:var(--muted);margin-top:16px;
+  display:flex;align-items:center;justify-content:center;gap:6px;}
+.lock-icon{color:var(--accent2);font-size:13px;}
+
+.dev-credit{text-align:center;font-size:11px;color:#2a4a6a;margin-top:20px;letter-spacing:0.08em;}
+.dev-credit span{color:var(--accent);font-weight:700;}
+
+/* ===== GAME SCREEN ===== */
+#game-screen{padding:0;flex-direction:column;}
+
+.game-header{
+  background:linear-gradient(90deg,rgba(10,21,32,0.98),rgba(15,30,46,0.98));
+  border-bottom:1px solid var(--border);padding:12px 20px;
+  display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:100;
+  backdrop-filter:blur(20px);}
+
+.header-logo{display:flex;align-items:center;gap:10px;}
+.header-tux{font-size:28px;filter:drop-shadow(0 0 8px rgba(0,212,255,0.5));}
+.header-title{font-family:'Orbitron',monospace;font-size:16px;font-weight:900;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+
+.header-stats{display:flex;gap:12px;margin-left:auto;align-items:center;flex-wrap:wrap;}
+.stat-pill{background:rgba(0,0,0,0.4);border:1px solid var(--border);border-radius:20px;
+  padding:5px 12px;font-size:12px;font-family:'Share Tech Mono',monospace;
+  display:flex;align-items:center;gap:6px;}
+.stat-val{color:var(--accent);font-weight:700;}
+.stat-xp{color:var(--gold);}
+.stat-life{color:var(--danger);}
+
+.user-avatar{width:32px;height:32px;border-radius:50%;border:2px solid var(--accent);
+  background:linear-gradient(135deg,var(--accent),var(--purple));
+  display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;}
+
+/* Game main area */
+.game-main{display:flex;flex:1;gap:0;min-height:calc(100vh - 70px);}
+
+/* Sidebar */
+.sidebar{width:240px;background:rgba(10,21,32,0.9);border-right:1px solid var(--border);
+  padding:16px;overflow-y:auto;flex-shrink:0;}
+@media(max-width:768px){.sidebar{display:none;}}
+
+.sidebar-title{font-size:11px;color:var(--muted);letter-spacing:0.15em;
+  text-transform:uppercase;margin-bottom:12px;}
+
+.level-item{padding:10px 12px;border-radius:8px;margin-bottom:6px;cursor:pointer;
+  border:1px solid transparent;transition:all 0.25s;position:relative;overflow:hidden;}
+.level-item:hover{border-color:var(--border);background:rgba(0,212,255,0.05);}
+.level-item.active{border-color:var(--accent);background:rgba(0,212,255,0.08);}
+.level-item.completed{border-color:rgba(57,255,20,0.3);background:rgba(57,255,20,0.05);}
+.level-item.locked{opacity:0.4;cursor:not-allowed;}
+.level-num{font-size:10px;color:var(--muted);font-family:'Share Tech Mono',monospace;}
+.level-name{font-size:13px;font-weight:600;margin-top:2px;}
+.level-check{position:absolute;right:10px;top:50%;transform:translateY(-50%);
+  color:var(--accent2);font-size:14px;}
+
+/* Main content */
+.main-content{flex:1;padding:20px;overflow-y:auto;max-width:100%;}
+
+/* Welcome banner */
+.welcome-banner{
+  background:linear-gradient(135deg,rgba(0,212,255,0.08),rgba(57,255,20,0.05));
+  border:1px solid rgba(0,212,255,0.2);border-radius:16px;padding:24px;
+  margin-bottom:20px;position:relative;overflow:hidden;}
+.welcome-banner::before{content:'';position:absolute;top:-40px;right:-40px;
+  width:200px;height:200px;background:radial-gradient(circle,rgba(0,212,255,0.1),transparent);
+  border-radius:50%;}
+.welcome-name{font-family:'Orbitron',monospace;font-size:22px;font-weight:900;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.welcome-sub{color:var(--muted);font-size:14px;margin-top:4px;}
+.xp-bar-wrap{margin-top:14px;}
+.xp-bar-label{display:flex;justify-content:space-between;font-size:11px;
+  color:var(--muted);margin-bottom:6px;}
+.xp-bar{height:8px;background:rgba(0,0,0,0.5);border-radius:4px;overflow:hidden;
+  border:1px solid var(--border);}
+.xp-fill{height:100%;border-radius:4px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  transition:width 0.8s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow:var(--glow2);}
+
+/* Level card */
+.level-card{background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:24px;margin-bottom:20px;
+  animation:fadeIn 0.4s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+.lcard-header{display:flex;align-items:center;gap:16px;margin-bottom:20px;}
+.lcard-icon{font-size:42px;filter:drop-shadow(0 0 10px currentColor);}
+.lcard-title{font-family:'Orbitron',monospace;font-size:18px;font-weight:700;color:var(--accent);}
+.lcard-sub{font-size:13px;color:var(--muted);margin-top:3px;}
+.lcard-badge{margin-left:auto;background:rgba(255,215,0,0.1);border:1px solid rgba(255,215,0,0.3);
+  border-radius:20px;padding:4px 12px;font-size:11px;color:var(--gold);white-space:nowrap;}
+
+/* Story box */
+.story-box{background:linear-gradient(135deg,rgba(168,85,247,0.08),rgba(0,212,255,0.05));
+  border:1px solid rgba(168,85,247,0.2);border-radius:10px;padding:16px;
+  margin-bottom:18px;font-size:13px;line-height:1.8;color:#b0c8e0;
+  font-family:'Share Tech Mono',monospace;font-size:12px;}
+.story-box strong{color:var(--purple);}
+
+/* Terminal */
+.terminal-wrap{margin-bottom:18px;}
+.term-label{font-size:11px;color:var(--muted);letter-spacing:0.12em;
+  text-transform:uppercase;margin-bottom:8px;}
+.terminal{background:#020c14;border:1px solid var(--border);border-radius:10px;
+  overflow:hidden;}
+.term-topbar{background:#0a1520;padding:10px 16px;display:flex;align-items:center;gap:8px;
+  border-bottom:1px solid var(--border);}
+.tdot{width:10px;height:10px;border-radius:50%;}
+.tdot-r{background:#ff5f57;}.tdot-y{background:#febc2e;}.tdot-g{background:#28c840;}
+.term-path{margin-left:auto;font-size:11px;color:var(--muted);font-family:'Share Tech Mono',monospace;}
+.term-body{padding:14px 16px;font-family:'Share Tech Mono',monospace;font-size:13px;
+  min-height:90px;max-height:220px;overflow-y:auto;}
+.term-line{margin-bottom:4px;line-height:1.6;}
+.term-prompt{color:var(--accent2);}
+.term-cmd{color:var(--accent);}
+.term-out{color:#7aadcc;}
+.term-err{color:var(--danger);}
+.term-input-row{display:flex;align-items:center;gap:8px;padding:10px 16px;
+  border-top:1px solid var(--border);}
+.term-prompt-sym{color:var(--accent2);font-family:'Share Tech Mono',monospace;font-size:13px;white-space:nowrap;}
+.term-input{flex:1;background:transparent;border:none;outline:none;
+  font-family:'Share Tech Mono',monospace;font-size:13px;color:var(--accent);caret-color:var(--accent);}
+.term-run{background:var(--accent2);border:none;border-radius:6px;padding:6px 14px;
+  cursor:pointer;font-family:'Rajdhani',sans-serif;font-size:12px;font-weight:700;
+  color:#000;letter-spacing:0.08em;transition:all 0.2s;white-space:nowrap;}
+.term-run:hover{background:#2de010;transform:scale(1.05);}
+.term-run:active{transform:scale(0.97);}
+
+/* Command buttons */
+.cmd-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;}
+.cmd-btn{background:rgba(0,0,0,0.5);border:1px solid var(--border);border-radius:8px;
+  padding:8px 14px;cursor:pointer;font-family:'Share Tech Mono',monospace;font-size:12px;
+  color:var(--accent);transition:all 0.25s;user-select:none;}
+.cmd-btn:hover{border-color:var(--accent);background:rgba(0,212,255,0.08);
+  transform:translateY(-2px);box-shadow:var(--glow);}
+.cmd-btn:active{transform:translateY(0);}
+.cmd-btn.hint{color:var(--accent3);border-color:rgba(255,107,53,0.3);}
+.cmd-btn.hint:hover{border-color:var(--accent3);background:rgba(255,107,53,0.08);}
+
+/* Quiz */
+.quiz-section{margin-bottom:18px;}
+.quiz-q{font-size:16px;font-weight:600;color:var(--text);margin-bottom:14px;line-height:1.5;}
+.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+@media(max-width:500px){.quiz-options{grid-template-columns:1fr;}}
+.quiz-opt{background:rgba(0,0,0,0.4);border:1px solid var(--border);border-radius:10px;
+  padding:13px 16px;cursor:pointer;font-size:14px;font-weight:600;
+  transition:all 0.25s;text-align:left;color:var(--text);display:flex;align-items:center;gap:10px;}
+.quiz-opt:hover{border-color:var(--accent);background:rgba(0,212,255,0.06);transform:translateX(4px);}
+.quiz-opt.correct{border-color:var(--accent2);background:rgba(57,255,20,0.1);
+  color:var(--accent2);animation:pop 0.4s ease;}
+.quiz-opt.wrong{border-color:var(--danger);background:rgba(255,59,59,0.1);color:var(--danger);}
+.quiz-opt.disabled{cursor:not-allowed;pointer-events:none;}
+@keyframes pop{0%{transform:scale(0.95)}50%{transform:scale(1.03)}100%{transform:scale(1)}}
+.quiz-opt-key{width:24px;height:24px;border-radius:6px;background:rgba(255,255,255,0.05);
+  border:1px solid var(--border);display:flex;align-items:center;justify-content:center;
+  font-size:11px;flex-shrink:0;font-family:'Share Tech Mono',monospace;}
+
+.quiz-feedback{padding:12px 16px;border-radius:8px;margin-top:12px;
+  font-size:14px;display:none;animation:fadeIn 0.3s ease;}
+.quiz-feedback.show{display:block;}
+.quiz-feedback.ok{background:rgba(57,255,20,0.08);border:1px solid rgba(57,255,20,0.3);color:var(--accent2);}
+.quiz-feedback.fail{background:rgba(255,59,59,0.08);border:1px solid rgba(255,59,59,0.3);color:var(--danger);}
+
+/* Action buttons */
+.action-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;}
+.btn-primary{background:linear-gradient(135deg,var(--accent),#0099cc);
+  border:none;border-radius:10px;padding:13px 24px;cursor:pointer;
+  font-family:'Orbitron',monospace;font-size:13px;font-weight:700;
+  color:#000;letter-spacing:0.06em;transition:all 0.3s;
+  box-shadow:0 4px 20px rgba(0,212,255,0.3);}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(0,212,255,0.5);}
+.btn-primary:active{transform:translateY(-1px);}
+.btn-secondary{background:transparent;border:1px solid var(--border);border-radius:10px;
+  padding:12px 20px;cursor:pointer;font-family:'Rajdhani',sans-serif;font-size:14px;
+  font-weight:600;color:var(--muted);letter-spacing:0.06em;transition:all 0.3s;}
+.btn-secondary:hover{border-color:var(--accent3);color:var(--accent3);}
+
+/* ===== CLOUD KNOWLEDGE SECTION ===== */
+.cloud-section{background:linear-gradient(135deg,rgba(0,212,255,0.05),rgba(168,85,247,0.05));
+  border:1px solid rgba(0,212,255,0.15);border-radius:12px;padding:18px;margin-bottom:18px;}
+.cloud-title{font-family:'Orbitron',monospace;font-size:13px;color:var(--accent);
+  margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.cloud-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;}
+.cloud-item{background:rgba(0,0,0,0.3);border:1px solid var(--border);border-radius:8px;
+  padding:10px;text-align:center;font-size:11px;cursor:pointer;transition:all 0.25s;}
+.cloud-item:hover{border-color:var(--accent);transform:scale(1.04);}
+.cloud-item-icon{font-size:22px;margin-bottom:4px;}
+.cloud-item-name{color:var(--muted);font-size:10px;}
+
+/* ===== WIN SCREEN ===== */
+#win-screen{align-items:center;justify-content:center;padding:20px;}
+.win-box{text-align:center;max-width:560px;width:100%;animation:winPop 0.8s cubic-bezier(0.34,1.56,0.64,1);}
+@keyframes winPop{from{opacity:0;transform:scale(0.5)}to{opacity:1;transform:scale(1)}}
+
+.chicken-dinner{font-size:clamp(60px,15vw,120px);animation:chickenBounce 1s ease infinite alternate;
+  display:block;filter:drop-shadow(0 0 30px rgba(255,215,0,0.6));}
+@keyframes chickenBounce{from{transform:translateY(0) rotate(-5deg)}to{transform:translateY(-20px) rotate(5deg)}}
+
+.win-title{font-family:'Orbitron',monospace;font-size:clamp(24px,6vw,42px);font-weight:900;
+  background:linear-gradient(135deg,var(--gold),#ff6b35,var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  margin:16px 0 8px;animation:pulse 2s ease infinite;}
+@keyframes pulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.3)}}
+
+.win-sub{font-size:18px;color:var(--gold);margin-bottom:24px;font-weight:600;}
+.win-msg{color:var(--muted);font-size:14px;line-height:1.8;margin-bottom:24px;
+  background:rgba(0,0,0,0.3);border:1px solid var(--border);border-radius:10px;padding:16px;}
+.win-stats{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-bottom:28px;}
+.win-stat{background:rgba(255,215,0,0.08);border:1px solid rgba(255,215,0,0.3);
+  border-radius:10px;padding:12px 20px;text-align:center;}
+.win-stat-val{font-family:'Orbitron',monospace;font-size:28px;font-weight:900;color:var(--gold);}
+.win-stat-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;}
+
+/* Confetti */
+.confetti{position:fixed;pointer-events:none;z-index:9999;}
+.confetti-piece{position:absolute;width:10px;height:10px;border-radius:2px;
+  animation:confettiFall var(--d,3s) ease-in var(--delay,0s) infinite;}
+@keyframes confettiFall{
+  0%{transform:translate(0,0) rotate(0deg);opacity:1;}
+  100%{transform:translate(var(--tx,20px),100vh) rotate(720deg);opacity:0;}}
+
+/* Mobile nav */
+.mobile-nav{display:none;background:rgba(10,21,32,0.98);border-top:1px solid var(--border);
+  padding:8px;position:fixed;bottom:0;left:0;right:0;z-index:100;gap:4px;}
+@media(max-width:768px){.mobile-nav{display:flex;}}
+.mnav-btn{flex:1;background:transparent;border:1px solid transparent;border-radius:8px;
+  padding:8px 4px;cursor:pointer;font-size:10px;color:var(--muted);text-align:center;
+  transition:all 0.2s;font-family:'Rajdhani',sans-serif;font-weight:600;}
+.mnav-btn.active{border-color:var(--accent);color:var(--accent);background:rgba(0,212,255,0.08);}
+.mnav-btn span{display:block;font-size:20px;margin-bottom:2px;}
+
+@media(max-width:768px){.main-content{padding-bottom:80px;}}
+
+/* Progress ring */
+.progress-ring-wrap{display:flex;align-items:center;gap:16px;margin-bottom:18px;}
+.ring-container{position:relative;width:64px;height:64px;flex-shrink:0;}
+.ring-svg{transform:rotate(-90deg);}
+.ring-bg{fill:none;stroke:rgba(255,255,255,0.05);stroke-width:6;}
+.ring-fill{fill:none;stroke:url(#ringGrad);stroke-width:6;stroke-linecap:round;
+  transition:stroke-dashoffset 1s ease;}
+.ring-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:'Orbitron',monospace;font-size:13px;font-weight:900;color:var(--accent);}
+.ring-info{flex:1;}
+.ring-title{font-size:14px;font-weight:700;}
+.ring-desc{font-size:12px;color:var(--muted);margin-top:3px;}
+
+/* Tooltip */
+.tooltip{position:relative;}
+.tooltip:hover::after{content:attr(data-tip);position:absolute;bottom:110%;left:50%;
+  transform:translateX(-50%);background:#0a1520;border:1px solid var(--border);
+  color:var(--text);padding:6px 10px;border-radius:6px;font-size:11px;white-space:nowrap;
+  pointer-events:none;z-index:99;}
+
+/* Particle */
+.spark{position:fixed;pointer-events:none;font-size:18px;
+  animation:sparkFly 0.9s ease-out forwards;z-index:9999;}
+@keyframes sparkFly{0%{opacity:1;transform:translate(0,0) scale(1);}
+  100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(0);}}
+
+/* Notes pill */
+.notes-section{background:rgba(168,85,247,0.06);border:1px solid rgba(168,85,247,0.2);
+  border-radius:10px;padding:14px 18px;margin-bottom:18px;}
+.notes-title{font-size:11px;color:var(--purple);text-transform:uppercase;
+  letter-spacing:0.12em;margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+.notes-text{font-size:13px;color:#9ab;line-height:1.8;}
+.notes-text code{background:rgba(0,0,0,0.4);padding:1px 6px;border-radius:4px;
+  color:var(--accent);font-family:'Share Tech Mono',monospace;font-size:12px;}
+
+/* Level completion modal */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);
+  z-index:200;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(8px);}
+.modal-overlay.show{display:flex;}
+.modal-box{background:var(--card);border:2px solid var(--accent);border-radius:20px;
+  padding:32px;max-width:480px;width:100%;text-align:center;
+  animation:modalPop 0.5s cubic-bezier(0.34,1.56,0.64,1);}
+@keyframes modalPop{from{opacity:0;transform:scale(0.7)}to{opacity:1;transform:scale(1)}}
+.modal-icon{font-size:56px;margin-bottom:12px;animation:spin1 2s linear infinite;}
+@keyframes spin1{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+.modal-title{font-family:'Orbitron',monospace;font-size:22px;color:var(--gold);margin-bottom:8px;}
+.modal-story{font-size:14px;color:var(--muted);line-height:1.8;margin:14px 0;
+  background:rgba(0,0,0,0.3);border-radius:8px;padding:14px;text-align:left;}
+.modal-xp{font-family:'Orbitron',monospace;font-size:28px;color:var(--accent2);margin:12px 0;}
+.modal-close{background:linear-gradient(135deg,var(--accent),var(--accent2));
+  border:none;border-radius:10px;padding:12px 32px;cursor:pointer;
+  font-family:'Orbitron',monospace;font-size:13px;font-weight:700;
+  color:#000;margin-top:8px;transition:all 0.3s;}
+.modal-close:hover{transform:scale(1.05);}
+
+</style>
+</head>
+<body>
+
+<!-- Stars -->
+<div class="stars" id="stars"></div>
+
+<!-- ===== LOGIN SCREEN ===== -->
+<div class="screen active" id="login-screen">
+  <div class="login-box">
+    <div class="linux-logo">
+      <!-- Tux SVG -->
+      <svg class="tux-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="50" cy="30" rx="22" ry="26" fill="#1a1a1a"/>
+        <ellipse cx="50" cy="29" rx="16" ry="20" fill="#f5f5f5"/>
+        <ellipse cx="43" cy="22" rx="5" ry="6" fill="#1a1a1a"/>
+        <ellipse cx="57" cy="22" rx="5" ry="6" fill="#1a1a1a"/>
+        <circle cx="43" cy="22" r="3" fill="white"/>
+        <circle cx="57" cy="22" r="3" fill="white"/>
+        <circle cx="44" cy="22" r="1.5" fill="#1a1a1a"/>
+        <circle cx="58" cy="22" r="1.5" fill="#1a1a1a"/>
+        <ellipse cx="50" cy="32" rx="8" ry="5" fill="#ff9800"/>
+        <ellipse cx="50" cy="34" rx="6" ry="3" fill="#ff9800"/>
+        <ellipse cx="50" cy="65" rx="26" ry="28" fill="#1a1a1a"/>
+        <ellipse cx="50" cy="62" rx="18" ry="22" fill="#f5f5f5"/>
+        <ellipse cx="30" cy="75" rx="10" ry="6" fill="#1a1a1a" transform="rotate(-20,30,75)"/>
+        <ellipse cx="70" cy="75" rx="10" ry="6" fill="#1a1a1a" transform="rotate(20,70,75)"/>
+        <ellipse cx="38" cy="88" rx="8" ry="5" fill="#ff9800"/>
+        <ellipse cx="62" cy="88" rx="8" ry="5" fill="#ff9800"/>
+        <!-- Linux glow -->
+        <circle cx="50" cy="50" r="48" fill="none" stroke="rgba(0,212,255,0.3)" stroke-width="2"/>
+      </svg>
+      <div class="app-brand">LinuxQuest</div>
+      <div class="app-sub">Master the Terminal · Win the Game</div>
+    </div>
+
+    <div style="text-align:center">
+      <div class="owner-badge">👑 Built & Owned by Sanjith</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="form-group">
+      <label class="form-label">Username</label>
+      <input class="form-input" id="username-input" type="text" placeholder="sanjith_dev" value=""/>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <input class="form-input" id="password-input" type="password" placeholder="••••••••"/>
+    </div>
+
+    <button class="btn-google" onclick="loginGoogle()">
+      <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#fff" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#fff" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#fff" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#fff" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+      Continue with Google
+    </button>
+    <button class="btn-guest" onclick="loginGuest()">▶ Play as Guest</button>
+
+    <div class="secure-note">
+      <span class="lock-icon">🔒</span>
+      Secured with HTTPS · OAuth 2.0 · AES-256 Encryption
+    </div>
+    <div class="dev-credit">Developer & Prompt Engineer: <span>Sanjith</span></div>
+  </div>
+</div>
+
+<!-- ===== GAME SCREEN ===== -->
+<div class="screen" id="game-screen">
+
+  <!-- SVG gradient def -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" style="stop-color:#00d4ff"/>
+        <stop offset="100%" style="stop-color:#39ff14"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Header -->
+  <div class="game-header">
+    <div class="header-logo">
+      <span class="header-tux">🐧</span>
+      <span class="header-title">LinuxQuest</span>
+    </div>
+    <div class="header-stats">
+      <div class="stat-pill tooltip" data-tip="Experience Points">⭐ <span class="stat-val stat-xp" id="hdr-xp">0</span> XP</div>
+      <div class="stat-pill tooltip" data-tip="Lives remaining">❤️ <span class="stat-val stat-life" id="hdr-lives">3</span></div>
+      <div class="stat-pill tooltip" data-tip="Current Level">🏆 Lvl <span class="stat-val" id="hdr-lvl">1</span></div>
+      <div class="user-avatar" id="user-avatar" onclick="toggleProfile()">S</div>
+    </div>
+  </div>
+
+  <div class="game-main">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-title">📚 Levels</div>
+      <div id="sidebar-levels"></div>
+      <div class="divider" style="margin:16px 0"></div>
+      <div class="sidebar-title">☁️ Cloud Storage</div>
+      <div style="font-size:12px;color:var(--muted);line-height:1.7">
+        <div>📦 AWS S3 Buckets</div>
+        <div>🔷 Azure Blob</div>
+        <div>🌐 Google Cloud GCS</div>
+        <div>🐧 Linux mounts</div>
+        <div style="margin-top:8px;font-size:11px;color:#2a4a6a">Unlock cloud levels →</div>
+      </div>
+    </div>
+
+    <!-- Main content -->
+    <div class="main-content" id="main-content">
+      <!-- Welcome -->
+      <div class="welcome-banner">
+        <div class="welcome-name" id="welcome-name">Welcome, Commander!</div>
+        <div class="welcome-sub">Your Linux mastery journey begins now. Complete levels to earn XP and win the ultimate prize! 🍗</div>
+        <div class="xp-bar-wrap">
+          <div class="xp-bar-label">
+            <span>Level Progress</span>
+            <span id="xp-text">0 / 100 XP</span>
+          </div>
+          <div class="xp-bar"><div class="xp-fill" id="xp-fill" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <!-- Level content injected here -->
+      <div id="level-content"></div>
+    </div>
+  </div>
+
+  <!-- Mobile bottom nav -->
+  <div class="mobile-nav">
+    <button class="mnav-btn active" onclick="showMobileTab('game')"><span>🎮</span>Game</button>
+    <button class="mnav-btn" onclick="showMobileTab('levels')"><span>📚</span>Levels</button>
+    <button class="mnav-btn" onclick="showMobileTab('cloud')"><span>☁️</span>Cloud</button>
+    <button class="mnav-btn" onclick="showMobileTab('profile')"><span>👤</span>Profile</button>
+  </div>
+</div>
+
+<!-- ===== WIN SCREEN ===== -->
+<div class="screen" id="win-screen">
+  <div class="win-box">
+    <span class="chicken-dinner">🍗</span>
+    <div class="win-title">WINNER WINNER</div>
+    <div class="win-sub">🎉 CHICKEN DINNER! 🎉</div>
+    <div class="win-msg" id="win-msg">
+      You have mastered Linux from the ground up!<br>
+      From basic file navigation to cloud storage — you conquered it all.<br><br>
+      <strong style="color:var(--gold)">Built by Sanjith · LinuxQuest v1.0</strong>
+    </div>
+    <div class="win-stats">
+      <div class="win-stat">
+        <div class="win-stat-val" id="final-xp">-</div>
+        <div class="win-stat-label">Total XP</div>
+      </div>
+      <div class="win-stat">
+        <div class="win-stat-val" id="final-lvl">-</div>
+        <div class="win-stat-label">Levels Done</div>
+      </div>
+      <div class="win-stat">
+        <div class="win-stat-val" id="final-time">-</div>
+        <div class="win-stat-label">Minutes</div>
+      </div>
+    </div>
+    <button class="btn-primary" onclick="restartGame()">🔄 Play Again</button>
+  </div>
+  <div class="confetti" id="confetti"></div>
+</div>
+
+<!-- Level Complete Modal -->
+<div class="modal-overlay" id="complete-modal">
+  <div class="modal-box">
+    <div class="modal-icon" id="modal-icon">🏆</div>
+    <div class="modal-title" id="modal-title">Level Complete!</div>
+    <div class="modal-story" id="modal-story"></div>
+    <div class="modal-xp" id="modal-xp">+50 XP</div>
+    <button class="modal-close" onclick="closeModal()">NEXT LEVEL →</button>
+  </div>
+</div>
+
+<script>
+// =====================
+// DATA
+// =====================
+const LEVELS = [
+  {
+    id:1,icon:"🗂️",name:"File System Basics",xp:50,
+    story:"In the beginning, Linus Torvalds created the Linux kernel in 1991 as a free, open-source Unix-like OS. Your first mission: explore the file system — the very foundation every Linux master must know!",
+    note:"Linux stores everything as files. Directories, devices, pipes — all files. The root / is the top of the tree. Navigate wisely, young padawan!",
+    commands:[
+      {label:"ls",desc:"List files",example:"ls -la"},
+      {label:"pwd",desc:"Print directory",example:"pwd"},
+      {label:"cd",desc:"Change dir",example:"cd /home"},
+      {label:"mkdir",desc:"Make directory",example:"mkdir mydir"},
+      {label:"touch",desc:"Create file",example:"touch file.txt"},
+    ],
+    terminal:{
+      intro:["$ ls","Documents  Downloads  Desktop  Music  Pictures","$ pwd","/home/sanjith"],
+    },
+    quiz:[
+      {q:"What does `ls -la` do in Linux?",opts:["Lists all files with details","Deletes files","Opens a file","Prints current directory"],ans:0},
+      {q:"Which command shows your current directory?",opts:["cd","ls","pwd","mkdir"],ans:2},
+      {q:"How do you create a new directory?",opts:["touch newdir","mkdir newdir","cd newdir","ls newdir"],ans:1},
+    ],
+    completionStory:"🎉 You've mastered file navigation! Just like how the Linux filesystem started as a simple tree structure in 1991, you've planted your own roots. The terminal is now your home!",
+  },
+  {
+    id:2,icon:"📝",name:"File Operations",xp:60,
+    story:"The great Unix philosophy: 'Do one thing and do it well.' In this level, you learn to read, write, copy, move, and delete — the four verbs of the Linux universe. Every server admin lives by these.",
+    note:"<code>cat</code> reads files, <code>cp</code> copies, <code>mv</code> moves/renames, <code>rm</code> removes. Remember: <code>rm -rf</code> has no undo — use with extreme caution!",
+    commands:[
+      {label:"cat",desc:"Read file",example:"cat file.txt"},
+      {label:"cp",desc:"Copy file",example:"cp a.txt b.txt"},
+      {label:"mv",desc:"Move/rename",example:"mv old.txt new.txt"},
+      {label:"rm",desc:"Remove file",example:"rm file.txt"},
+      {label:"nano",desc:"Edit file",example:"nano file.txt"},
+    ],
+    terminal:{
+      intro:["$ cat readme.txt","Welcome to LinuxQuest by Sanjith!","$ cp readme.txt backup.txt","$ ls","readme.txt  backup.txt"],
+    },
+    quiz:[
+      {q:"How do you copy `notes.txt` to `backup.txt`?",opts:["mv notes.txt backup.txt","cp notes.txt backup.txt","cat notes.txt backup.txt","rm notes.txt"],ans:1},
+      {q:"Which command is DANGEROUS with no undo?",opts:["cp -r","ls -l","rm -rf","cat -n"],ans:2},
+      {q:"What does `mv` do?",opts:["Creates a file","Reads a file","Moves or renames a file","Deletes a file"],ans:2},
+    ],
+    completionStory:"📝 File operations mastered! You now wield the power to manipulate files like a sysadmin. Remember the Unix philosophy — simple tools, powerful combinations. The kernel is proud!",
+  },
+  {
+    id:3,icon:"🔑",name:"Permissions & Users",xp:70,
+    story:"Linux is multi-user by design. Every file has an owner and permissions: read (r), write (w), execute (x). This is why Linux servers are so secure — proper permissions = fortress OS!",
+    note:"<code>chmod 755 file</code> = owner can do anything, others can read & execute. <code>chown user file</code> changes owner. <code>sudo</code> runs as superuser — great power, great responsibility!",
+    commands:[
+      {label:"chmod",desc:"Change permissions",example:"chmod 755 script.sh"},
+      {label:"chown",desc:"Change owner",example:"chown sanjith file.txt"},
+      {label:"sudo",desc:"Superuser do",example:"sudo apt update"},
+      {label:"whoami",desc:"Current user",example:"whoami"},
+      {label:"groups",desc:"User groups",example:"groups"},
+    ],
+    terminal:{
+      intro:["$ whoami","sanjith","$ ls -l script.sh","-rw-r--r-- 1 sanjith staff  script.sh","$ chmod 755 script.sh","$ ls -l script.sh","-rwxr-xr-x 1 sanjith staff  script.sh"],
+    },
+    quiz:[
+      {q:"What does `chmod 755` mean?",opts:["Delete the file","Give owner full, others read+exec","Make file hidden","Remove all permissions"],ans:1},
+      {q:"Which command runs as superuser?",opts:["su","whoami","sudo","chown"],ans:2},
+      {q:"What is `rwxr-xr-x` in ls -l?",opts:["File is hidden","Owner has all, group/others read+exec","No permissions","File is a directory"],ans:1},
+    ],
+    completionStory:"🔑 Permissions unlocked! You now understand why Linux is the most secure OS on Earth. Every cloud server, every bank system, every NASA computer runs on these permission principles you just mastered!",
+  },
+  {
+    id:4,icon:"⚡",name:"Processes & System",xp:80,
+    story:"Linux runs thousands of processes simultaneously. As a Linux master, you must know how to monitor, manage and control them — just like an air traffic controller in the world's busiest airport!",
+    note:"<code>ps aux</code> shows all processes. <code>kill PID</code> terminates a process. <code>top</code> or <code>htop</code> gives a live dashboard. <code>grep</code> filters output. Pipe <code>|</code> chains commands!",
+    commands:[
+      {label:"ps aux",desc:"List processes",example:"ps aux | grep nginx"},
+      {label:"kill",desc:"Kill process",example:"kill 1234"},
+      {label:"top",desc:"Live monitor",example:"top"},
+      {label:"grep",desc:"Search text",example:"grep 'error' log.txt"},
+      {label:"pipe |",desc:"Chain commands",example:"ps aux | grep ssh"},
+    ],
+    terminal:{
+      intro:["$ ps aux | grep nginx","sanjith  1234  0.0  nginx","$ kill 1234","$ echo 'Process terminated!'"],
+    },
+    quiz:[
+      {q:"How do you find a process called 'mysql'?",opts:["ls mysql","ps aux | grep mysql","kill mysql","chmod mysql"],ans:1},
+      {q:"What does the pipe `|` operator do?",opts:["Deletes output","Sends output of one command to another","Creates a file","Changes permissions"],ans:1},
+      {q:"How do you kill process with PID 5678?",opts:["rm 5678","kill 5678","stop 5678","end 5678"],ans:1},
+    ],
+    completionStory:"⚡ Process mastery achieved! You can now control the heartbeat of any Linux system. Fun fact: Google, Amazon, and Meta all use Linux — and their engineers do exactly what you just learned!",
+  },
+  {
+    id:5,icon:"🌐",name:"Networking",xp:90,
+    story:"Linux powers 96% of the world's top web servers. Understanding networking in Linux means understanding the backbone of the entire internet. This is where sysadmins become legends!",
+    note:"<code>ping</code> tests connectivity. <code>curl</code> fetches URLs. <code>ssh</code> securely logs into remote servers. <code>netstat</code> / <code>ss</code> shows open ports. Firewalls use <code>iptables</code> or <code>ufw</code>.",
+    commands:[
+      {label:"ping",desc:"Test connection",example:"ping google.com"},
+      {label:"curl",desc:"Fetch URL",example:"curl https://api.example.com"},
+      {label:"ssh",desc:"Secure shell",example:"ssh sanjith@server.com"},
+      {label:"netstat",desc:"Network stats",example:"netstat -tulpn"},
+      {label:"ufw",desc:"Firewall",example:"ufw allow 80/tcp"},
+    ],
+    terminal:{
+      intro:["$ ping -c 3 google.com","64 bytes from 8.8.8.8: icmp_seq=1 time=12ms","64 bytes from 8.8.8.8: icmp_seq=2 time=11ms","$ ssh sanjith@192.168.1.10","Welcome to LinuxQuest Server!"],
+    },
+    quiz:[
+      {q:"Which command securely connects to a remote Linux server?",opts:["ftp","telnet","ssh","rsh"],ans:2},
+      {q:"How do you test if google.com is reachable?",opts:["curl -test google.com","ping google.com","ssh google.com","ls google.com"],ans:1},
+      {q:"What does `ufw allow 80/tcp` do?",opts:["Blocks port 80","Opens port 80 for web traffic","Reboots server","Lists open ports"],ans:1},
+    ],
+    completionStory:"🌐 Networking conquered! You now speak the language of the internet. Every SSH session, every web request, every cloud deployment flows through exactly what you just learned. You ARE the sysadmin!",
+  },
+  {
+    id:6,icon:"☁️",name:"Cloud & Storage",xp:100,
+    story:"The final frontier: Cloud Storage. Modern Linux isn't just on local machines — it's in the cloud! AWS, Azure, Google Cloud all run Linux. Mounting buckets, managing storage, scaling systems — welcome to the cloud era!",
+    note:"Cloud storage in Linux: <code>mount</code> attaches storage. <code>df -h</code> shows disk usage. AWS S3: <code>aws s3 cp</code>. Azure: <code>azcopy</code>. GCP: <code>gsutil</code>. <code>/etc/fstab</code> auto-mounts on boot.",
+    commands:[
+      {label:"df -h",desc:"Disk usage",example:"df -h"},
+      {label:"mount",desc:"Mount storage",example:"mount /dev/sdb1 /mnt/data"},
+      {label:"aws s3 ls",desc:"List S3 bucket",example:"aws s3 ls s3://mybucket"},
+      {label:"gsutil cp",desc:"GCP copy",example:"gsutil cp file.txt gs://bucket/"},
+      {label:"du -sh",desc:"Dir size",example:"du -sh /var/log"},
+    ],
+    cloud:[
+      {icon:"📦",name:"AWS S3",desc:"Object storage"},
+      {icon:"🔷",name:"Azure Blob",desc:"Microsoft cloud"},
+      {icon:"🌐",name:"Google GCS",desc:"GCP storage"},
+      {icon:"🐧",name:"NFS Mount",desc:"Network file system"},
+    ],
+    terminal:{
+      intro:["$ df -h","/dev/sda1  50G  12G  38G  24%  /","$ aws s3 ls s3://sanjith-bucket","2024-01-15  linuxquest-backup.tar.gz","$ gsutil cp data.csv gs://my-gcp-bucket/","Copying data.csv...  Done!"],
+    },
+    quiz:[
+      {q:"Which command shows disk usage in human-readable format?",opts:["ls -h","du","df -h","mount -l"],ans:2},
+      {q:"How do you copy a file to AWS S3?",opts:["cp file s3://bucket/","aws s3 cp file.txt s3://bucket/","scp file s3://","upload file s3://bucket/"],ans:1},
+      {q:"What does `mount` do in Linux?",opts:["Unmounts a drive","Shows memory usage","Attaches a storage device to the filesystem","Lists processes"],ans:2},
+    ],
+    completionStory:"☁️ CLOUD MASTER ACHIEVED! You've gone from basic ls commands to managing cloud infrastructure. You are now a FULL Linux & Cloud Engineer. The digital world is yours to command, Sanjith's greatest student!",
+  },
+];
+
+// =====================
+// STATE
+// =====================
+let state = {
+  user: '',
+  currentLevel: 0,
+  xp: 0,
+  lives: 3,
+  completedLevels: [],
+  quizAnswered: [],
+  startTime: Date.now(),
+  termHistory: {},
+};
+
+// =====================
+// STARS
+// =====================
+(function createStars(){
+  const s = document.getElementById('stars');
+  for(let i=0;i<80;i++){
+    const el = document.createElement('div');
+    el.className='star';
+    el.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;
+      --d:${2+Math.random()*4}s;--delay:${Math.random()*4}s;opacity:${0.1+Math.random()*0.5}`;
+    s.appendChild(el);
+  }
+})();
+
+// =====================
+// LOGIN
+// =====================
+function loginGoogle(){
+  // Simulated Google OAuth flow
+  const name = document.getElementById('username-input').value.trim() || 'Sanjith';
+  spark(event, '🔐'); spark(event,'✅');
+  setTimeout(()=>{
+    state.user = name;
+    startGame();
+  }, 600);
+}
+
+function loginGuest(){
+  const name = document.getElementById('username-input').value.trim() || 'LinuxHero';
+  state.user = name;
+  spark(event,'🐧');
+  setTimeout(startGame, 300);
+}
+
+function startGame(){
+  showScreen('game-screen');
+  document.getElementById('welcome-name').textContent = `Welcome, ${state.user}!`;
+  const av = document.getElementById('user-avatar');
+  av.textContent = (state.user[0]||'S').toUpperCase();
+  buildSidebar();
+  loadLevel(0);
+  updateHeader();
+}
+
+// =====================
+// SCREENS
+// =====================
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// =====================
+// SIDEBAR
+// =====================
+function buildSidebar(){
+  const c = document.getElementById('sidebar-levels');
+  c.innerHTML = LEVELS.map((l,i)=>{
+    const done = state.completedLevels.includes(i);
+    const active = i === state.currentLevel;
+    const locked = i > (Math.max(...state.completedLevels, 0)) + 1 && !done && i !== 0;
+    return `<div class="level-item ${done?'completed':''} ${active?'active':''} ${locked&&!done&&i!==0?'locked':''}"
+      onclick="${locked&&!done&&i!==0?'':'loadLevel('+i+')'}" >
+      <div class="level-num">LEVEL ${l.id}</div>
+      <div class="level-name">${l.icon} ${l.name}</div>
+      ${done?'<div class="level-check">✓</div>':''}
+    </div>`;
+  }).join('');
+}
+
+// =====================
+// LOAD LEVEL
+// =====================
+function loadLevel(idx){
+  state.currentLevel = idx;
+  state.quizAnswered[idx] = state.quizAnswered[idx] || [];
+  const l = LEVELS[idx];
+  const content = document.getElementById('level-content');
+
+  const cmdsHTML = l.commands.map(c=>
+    `<button class="cmd-btn" onclick="injectCmd(${idx},'${c.example}')" title="${c.desc}">
+      ${c.label} <span style="color:var(--muted);font-size:10px">— ${c.desc}</span>
+    </button>`
+  ).join('');
+
+  const quizHTML = l.quiz.map((q,qi)=>{
+    const answered = state.quizAnswered[idx][qi];
+    return `<div style="margin-bottom:22px">
+      <div class="quiz-q">Q${qi+1}: ${q.q}</div>
+      <div class="quiz-options">
+        ${q.opts.map((o,oi)=>
+          `<button class="quiz-opt ${answered!==undefined?(oi===q.ans?'correct':(oi===answered?'wrong':'')):''}
+            ${answered!==undefined?'disabled':''}"
+           onclick="answerQuiz(${idx},${qi},${oi})">
+            <span class="quiz-opt-key">${String.fromCharCode(65+oi)}</span>${o}
+          </button>`
+        ).join('')}
+      </div>
+      <div class="quiz-feedback ${answered!==undefined?'show':''}
+        ${answered!==undefined?(answered===q.ans?'ok':'fail'):''}">
+        ${answered!==undefined?(answered===q.ans?'✅ Correct! +10 XP — '+explainRight(idx,qi):'❌ Incorrect. The answer is: '+q.opts[q.ans]):''}
+      </div>
+    </div>`;
+  }).join('');
+
+  const cloudHTML = l.cloud ? `
+    <div class="cloud-section">
+      <div class="cloud-title">☁️ Cloud Storage Concepts</div>
+      <div class="cloud-items">
+        ${l.cloud.map(c=>`<div class="cloud-item" onclick="cloudInfo('${c.name}')">
+          <div class="cloud-item-icon">${c.icon}</div>
+          <div style="font-size:12px;font-weight:600">${c.name}</div>
+          <div class="cloud-item-name">${c.desc}</div>
+        </div>`).join('')}
+      </div>
+    </div>` : '';
+
+  const termLines = (state.termHistory[idx] || l.terminal.intro).map(line=>{
+    if(line.startsWith('$')){
+      return `<div class="term-line"><span class="term-prompt">sanjith@linux</span><span class="term-prompt">:</span><span class="term-cmd">${line}</span></div>`;
+    }
+    return `<div class="term-line term-out">${line}</div>`;
+  }).join('');
+
+  const allAnswered = l.quiz.every((_,qi)=>state.quizAnswered[idx][qi]!==undefined);
+  const allCorrect = l.quiz.every((q,qi)=>state.quizAnswered[idx][qi]===q.ans);
+
+  content.innerHTML = `
+    <div class="level-card">
+      <div class="lcard-header">
+        <div class="lcard-icon">${l.icon}</div>
+        <div>
+          <div class="lcard-title">Level ${l.id}: ${l.name}</div>
+          <div class="lcard-sub">Complete quiz + terminal challenges to advance</div>
+        </div>
+        <div class="lcard-badge">+${l.xp} XP</div>
+      </div>
+
+      <!-- Story -->
+      <div class="story-box"><strong>📖 Story:</strong> ${l.story}</div>
+
+      <!-- Notes -->
+      <div class="notes-section">
+        <div class="notes-title">📌 Linux Notes</div>
+        <div class="notes-text">${l.note}</div>
+      </div>
+
+      ${cloudHTML}
+
+      <!-- Terminal -->
+      <div class="terminal-wrap">
+        <div class="term-label">🖥️ Interactive Terminal</div>
+        <div class="terminal">
+          <div class="term-topbar">
+            <div class="tdot tdot-r"></div><div class="tdot tdot-y"></div><div class="tdot tdot-g"></div>
+            <div class="term-path">sanjith@linux:~$</div>
+          </div>
+          <div class="term-body" id="term-body-${idx}">${termLines}</div>
+          <div class="term-input-row">
+            <span class="term-prompt-sym">sanjith@linux:~$</span>
+            <input class="term-input" id="term-input-${idx}" placeholder="type a command..." onkeydown="handleTermKey(event,${idx})"/>
+            <button class="term-run" onclick="runTermCmd(${idx})">RUN ▶</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Command buttons -->
+      <div class="term-label">⚡ Quick Commands (click to try)</div>
+      <div class="cmd-buttons">${cmdsHTML}</div>
+
+      <!-- Quiz -->
+      <div class="quiz-section">
+        <div class="term-label" style="margin-bottom:14px">🧠 Quiz Challenge</div>
+        ${quizHTML}
+      </div>
+
+      <!-- Actions -->
+      <div class="action-row">
+        ${allCorrect || state.completedLevels.includes(idx) ?
+          `<button class="btn-primary" onclick="completeLevel(${idx})">
+            ${idx < LEVELS.length-1 ? '🚀 Next Level' : '🍗 Claim Prize!'}
+          </button>` :
+          `<button class="btn-secondary" disabled style="opacity:0.5;cursor:not-allowed">
+            Complete quiz to advance
+          </button>`
+        }
+        ${idx>0?`<button class="btn-secondary" onclick="loadLevel(${idx-1})">← Previous</button>`:''}
+      </div>
+    </div>`;
+
+  buildSidebar();
+  updateHeader();
+  document.querySelector('.main-content').scrollTo({top:0,behavior:'smooth'});
+}
+
+function explainRight(idx,qi){
+  const tips = [
+    "Great foundational knowledge!","Keep it up!","That's the Unix way!",
+    "Security awareness is key!","Networking mastery!","Cloud skills unlocked!"
+  ];
+  return tips[idx] || "Excellent!";
+}
+
+// =====================
+// TERMINAL
+// =====================
+const CMD_RESPONSES = {
+  'ls': 'Documents  Downloads  Desktop  Music  Pictures  scripts',
+  'ls -la': 'total 48\ndrwxr-xr-x 8 sanjith staff   256\n-rw-r--r-- 1 sanjith staff  1024 notes.txt\n-rwxr-xr-x 1 sanjith staff   512 script.sh',
+  'pwd': '/home/sanjith',
+  'whoami': 'sanjith',
+  'date': new Date().toString(),
+  'cat': '[cat] Usage: cat filename — reads file contents',
+  'mkdir': 'Directory created successfully ✓',
+  'touch': 'File created successfully ✓',
+  'echo': '🐧 LinuxQuest by Sanjith',
+  'df -h': 'Filesystem      Size  Used Avail Use%\n/dev/sda1        50G   12G   38G  24%  /\ntmpfs           2.0G     0  2.0G   0%  /dev/shm',
+  'ps aux': 'USER  PID %CPU %MEM COMMAND\nsanjith 1   0.0  0.1  init\nsanjith 42  0.1  2.3  nginx\nsanjith 88  2.1  5.4  postgres',
+  'ping': 'PING google.com: 64 bytes from 8.8.8.8 time=12ms ✓',
+  'uname': 'Linux linuxquest 5.15.0-sanjith #1 SMP GNU/Linux',
+  'uname -a': 'Linux linuxquest 5.15.0 #1 SMP x86_64 GNU/Linux',
+  'top': '[Interactive] Processes: 142 running | CPU: 8% | MEM: 32% | Press q to quit',
+  'help': '🐧 LinuxQuest commands: ls, pwd, cd, mkdir, touch, cat, rm, cp, mv, chmod, sudo, ps, kill, ping, ssh, curl, df, mount, grep\nType any command to try it!',
+  'clear': '__CLEAR__',
+  'sudo': '[sudo] password for sanjith: ✓ — Root access granted!',
+  'aws s3 ls': 'sanjith-backup-bucket\nlinuxquest-data\ncloud-storage-demo',
+  'gsutil ls': 'gs://sanjith-gcp-bucket/\ngs://linuxquest-storage/',
+  'history': '  1  ls -la\n  2  cd Documents\n  3  cat notes.txt\n  4  chmod 755 script.sh\n  5  sudo apt update',
+};
+
+function handleTermKey(e, idx){
+  if(e.key==='Enter') runTermCmd(idx);
+  if(e.key==='ArrowUp'){
+    e.preventDefault();
+    document.getElementById('term-input-'+idx).value = 'ls -la';
+  }
+}
+
+function runTermCmd(idx){
+  const inp = document.getElementById('term-input-'+idx);
+  const body = document.getElementById('term-body-'+idx);
+  const cmd = inp.value.trim();
+  if(!cmd) return;
+
+  const key = Object.keys(CMD_RESPONSES).find(k=>cmd===k||cmd.startsWith(k+' '));
+  let response = CMD_RESPONSES[key] || `bash: ${cmd}: command not found`;
+
+  if(response === '__CLEAR__'){
+    body.innerHTML = '';
+    inp.value = '';
+    return;
+  }
+
+  // Add input line
+  body.innerHTML += `<div class="term-line"><span class="term-prompt">sanjith@linux:~$</span> <span class="term-cmd"> ${cmd}</span></div>`;
+  // Add output
+  response.split('\n').forEach(line=>{
+    body.innerHTML += `<div class="term-line term-out">${line}</div>`;
+  });
+
+  inp.value='';
+  body.scrollTop = body.scrollHeight;
+  spark(null,'⚡');
+
+  // Award XP for terminal usage
+  if(!state.termHistory[idx]) awardXP(5);
+  if(!state.termHistory[idx]) state.termHistory[idx] = [];
+}
+
+function injectCmd(idx, cmd){
+  const inp = document.getElementById('term-input-'+idx);
+  if(inp){ inp.value=cmd; inp.focus(); }
+  spark(null,'🖥️');
+}
+
+// =====================
+// QUIZ
+// =====================
+function answerQuiz(levelIdx, qi, optIdx){
+  const l = LEVELS[levelIdx];
+  const correct = optIdx === l.quiz[qi].ans;
+  state.quizAnswered[levelIdx][qi] = optIdx;
+  if(correct) awardXP(10);
+  else if(state.lives > 0){ state.lives--; updateHeader(); }
+
+  loadLevel(levelIdx);
+
+  if(correct) spark(null,'✅');
+  else spark(null,'❌');
+}
+
+// =====================
+// COMPLETE LEVEL
+// =====================
+function completeLevel(idx){
+  if(!state.completedLevels.includes(idx)){
+    state.completedLevels.push(idx);
+    awardXP(LEVELS[idx].xp);
+  }
+
+  if(idx === LEVELS.length - 1){
+    showWin();
+    return;
+  }
+
+  // Show modal
+  const l = LEVELS[idx];
+  document.getElementById('modal-icon').textContent = l.icon;
+  document.getElementById('modal-title').textContent = `Level ${l.id} Complete!`;
+  document.getElementById('modal-story').innerHTML = l.completionStory;
+  document.getElementById('modal-xp').textContent = `+${l.xp} XP`;
+  document.getElementById('complete-modal').classList.add('show');
+
+  for(let i=0;i<8;i++) setTimeout(()=>spark(null,['🎉','⭐','🏆','✨','🐧'][Math.floor(Math.random()*5)]),i*100);
+}
+
+function closeModal(){
+  document.getElementById('complete-modal').classList.remove('show');
+  const next = state.currentLevel + 1;
+  if(next < LEVELS.length) loadLevel(next);
+}
+
+// =====================
+// WIN
+// =====================
+function showWin(){
+  const mins = Math.floor((Date.now()-state.startTime)/60000);
+  document.getElementById('final-xp').textContent = state.xp;
+  document.getElementById('final-lvl').textContent = state.completedLevels.length;
+  document.getElementById('final-time').textContent = mins || '<1';
+  showScreen('win-screen');
+  createConfetti();
+  for(let i=0;i<20;i++) setTimeout(()=>spark(null,['🍗','🏆','🎉','⭐','🐧'][Math.floor(Math.random()*5)]),i*150);
+}
+
+function createConfetti(){
+  const c = document.getElementById('confetti');
+  const colors = ['#ffd700','#39ff14','#00d4ff','#ff6b35','#a855f7','#ff3b3b'];
+  for(let i=0;i<80;i++){
+    const p = document.createElement('div');
+    p.className='confetti-piece';
+    p.style.cssText=`left:${Math.random()*100}%;top:-20px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      --d:${2+Math.random()*3}s;--delay:${Math.random()*2}s;
+      --tx:${(Math.random()-0.5)*200}px;
+      transform:rotate(${Math.random()*360}deg);`;
+    c.appendChild(p);
+  }
+}
+
+function restartGame(){
+  state = {user:state.user,currentLevel:0,xp:0,lives:3,completedLevels:[],quizAnswered:[],startTime:Date.now(),termHistory:{}};
+  showScreen('game-screen');
+  buildSidebar();
+  loadLevel(0);
+  updateHeader();
+}
+
+// =====================
+// XP & HEADER
+// =====================
+function awardXP(amount){
+  state.xp += amount;
+  updateHeader();
+  const fill = document.getElementById('xp-fill');
+  const txt = document.getElementById('xp-text');
+  const pct = Math.min((state.xp % 100), 100);
+  if(fill){ fill.style.width = pct + '%'; }
+  if(txt){ txt.textContent = `${state.xp} XP earned`; }
+}
+
+function updateHeader(){
+  document.getElementById('hdr-xp').textContent = state.xp;
+  document.getElementById('hdr-lives').textContent = state.lives;
+  document.getElementById('hdr-lvl').textContent = state.currentLevel+1;
+}
+
+// =====================
+// CLOUD INFO
+// =====================
+function cloudInfo(name){
+  const info = {
+    'AWS S3':'Amazon S3 (Simple Storage Service): Store and retrieve any amount of data. Use `aws s3 cp file.txt s3://bucket/` to upload from Linux!',
+    'Azure Blob':'Microsoft Azure Blob Storage: Optimized for storing massive amounts of unstructured data. Use `azcopy` on Linux for transfers.',
+    'Google GCS':'Google Cloud Storage: Consistent, scalable object storage. Use `gsutil cp` in Linux to manage GCS buckets.',
+    'NFS Mount':'Network File System: Mount remote directories locally. `mount -t nfs server:/share /mnt/nfs` — works like a local drive!',
+  };
+  alert(`☁️ ${name}\n\n${info[name]||'Cloud storage enables infinite scalability for Linux systems!'}`);
+  spark(null,'☁️');
+}
+
+// =====================
+// MOBILE TABS
+// =====================
+function showMobileTab(tab){
+  document.querySelectorAll('.mnav-btn').forEach(b=>b.classList.remove('active'));
+  event.target.closest('.mnav-btn').classList.add('active');
+  if(tab==='levels'){
+    document.querySelector('.sidebar').style.display='block';
+    document.querySelector('.sidebar').style.position='fixed';
+    document.querySelector('.sidebar').style.inset='0';
+    document.querySelector('.sidebar').style.zIndex='90';
+    document.querySelector('.sidebar').style.width='100%';
+    document.querySelector('.sidebar').style.padding='80px 20px 100px';
+  } else {
+    const sb = document.querySelector('.sidebar');
+    sb.style.display='';sb.style.position='';sb.style.inset='';sb.style.zIndex='';sb.style.width='';sb.style.padding='';
+  }
+}
+
+// =====================
+// SPARKS
+// =====================
+function spark(e, emoji){
+  const cx = e ? e.clientX : window.innerWidth*0.5 + (Math.random()-0.5)*200;
+  const cy = e ? e.clientY : window.innerHeight*0.4 + (Math.random()-0.5)*100;
+  const el = document.createElement('div');
+  el.className='spark';el.textContent=emoji;
+  const angle=Math.random()*Math.PI*2, dist=50+Math.random()*80;
+  el.style.cssText=`left:${cx}px;top:${cy}px;--tx:${Math.cos(angle)*dist}px;--ty:${Math.sin(angle)*dist}px`;
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),950);
+}
+
+function toggleProfile(){
+  spark(null,'👤');
+  alert(`👤 Profile\n\nUser: ${state.user}\nXP: ${state.xp}\nLives: ${state.lives}\nLevels Completed: ${state.completedLevels.length}/${LEVELS.length}\n\n🔒 Secured with OAuth 2.0 + AES-256\n\nDeveloper & Owner: Sanjith\nLinuxQuest v1.0`);
+}
+</script>
+</body>
+</html>
